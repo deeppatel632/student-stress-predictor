@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Stress Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Academic Stress Predictor</h1>
+        
+        <form method="post" class="prediction-form">
+            <div class="form-group">
+                <label for="peer_pressure">Peer Pressure (1-5):</label>
+                <input type="number" id="peer_pressure" name="peer_pressure" min="1" max="5" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="home_pressure">Academic Pressure from Home (1-5):</label>
+                <input type="number" id="home_pressure" name="home_pressure" min="1" max="5" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="competition">Academic Competition Level (1-5):</label>
+                <input type="number" id="competition" name="competition" min="1" max="5" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="academic_stage">Academic Stage:</label>
+                <select id="academic_stage" name="academic_stage" required>
+                    <option value="">Select Academic Stage</option>
+                    <option value="high school">High School</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="post-graduate">Post-Graduate</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="study_environment">Study Environment:</label>
+                <select id="study_environment" name="study_environment" required>
+                    <option value="">Select Study Environment</option>
+                    <option value="Peaceful">Peaceful</option>
+                    <option value="Noisy">Noisy</option>
+                    <option value="disrupted">Disrupted</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="bad_habits">Do you have bad habits (smoking, drinking)?</label>
+                <select id="bad_habits" name="bad_habits" required>
+                    <option value="">Select Option</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="coping_strategy">Coping Strategy:</label>
+                <select id="coping_strategy" name="coping_strategy" required>
+                    <option value="">Select Coping Strategy</option>
+                    <option value="Analyze the situation and handle it with intellect">Analytical Approach</option>
+                    <option value="Emotional breakdown (crying a lot)">Emotional Breakdown</option>
+                    <option value="Social support (friends, family)">Social Support</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="predict-btn">Predict Stress Level</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h2>Prediction Result</h2>
+                <p class="prediction-text">{{ prediction }}</p>
+                {% if prediction_proba and prediction_proba|length > 0 %}
+                    <div class="confidence">
+                        <p>Confidence levels:</p>
+                        <ul>
+                            {% set stress_levels = ['Low Stress Level (1-2)', 'High Stress Level (3-5)'] %}
+                            {% for prob in prediction_proba %}
+                                <li>{{ stress_levels[loop.index0] }}: {{ "%.2f"|format(prob*100) }}%</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
